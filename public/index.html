@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría de Talento · Proyecto ABP</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="abp.css">
+</head>
+<body>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <div>
+        <h1 class="encabezado__titulo">Auditoría de Talento <span>IA</span></h1>
+        <p class="encabezado__sub">Proyecto ABP · Sector Software &amp; Cloud · Vacantes por API, Visión documental, Motor híbrido 1 a 1 y Auditoría ética</p>
+      </div>
+      <div class="encabezado__acciones">
+        <span id="estadoServidor" class="pildora">Verificando servidor…</span>
+        <button id="btnReiniciar" class="btn btn--peligro" type="button" title="Borra todo lo cargado en este navegador">Reiniciar proyecto</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zona de mensajes (errores, avisos, confirmaciones) -->
+  <div id="mensajes" class="mensajes" aria-live="polite"></div>
+
+  <main class="contenedor">
+
+    <!-- ===================== NAVEGACIÓN DE PASOS ===================== -->
+    <nav class="pasos" aria-label="Pasos del proyecto">
+      <button class="pasos__item activo" data-paso="1" type="button">
+        <span class="paso">1</span><span><strong>Insumos</strong><small>Vacantes + 5 expedientes</small></span>
+      </button>
+      <button class="pasos__item" data-paso="2" type="button">
+        <span class="paso">2</span><span><strong>Mesa 1 a 1</strong><small>4 filtros + confirmación</small></span>
+      </button>
+      <button class="pasos__item" data-paso="3" type="button">
+        <span class="paso">3</span><span><strong>Resultados</strong><small>Podio, mapa 2D y ética</small></span>
+      </button>
+    </nav>
+
+    <!-- ============================================================= -->
+    <!-- PASO 1 · INSUMOS (Clase 09)                                    -->
+    <!-- ============================================================= -->
+    <section id="vista1" class="vista">
+
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">🌐 Tablero de vacantes reales</h2>
+          <button id="btnSincronizar" class="btn btn--primario" type="button">🔄 Sincronizar Vacantes Reales</button>
+        </div>
+        <p class="tarjeta__desc">
+          El servidor consulta una API pública de empleos (Remotive o Arbeitnow), Gemini limpia y traduce cada aviso
+          y extrae los años mínimos y el presupuesto máximo. Elegí la vacante contra la que se evaluará a los 5 candidatos.
+        </p>
+        <p id="infoVacantes" class="meta"></p>
+        <div id="gridVacantes" class="grid-vacantes">
+          <p class="vacio">Tocá <strong>Sincronizar Vacantes Reales</strong> para cargar el tablero.</p>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">📁 Expedientes de los 5 candidatos</h2>
+          <label class="btn btn--secundario" for="inputMasivo">⬆ Cargar todos los archivos</label>
+          <input id="inputMasivo" type="file" multiple accept=".pdf,.docx,.png,.jpg,.jpeg" hidden>
+        </div>
+        <p class="tarjeta__desc">
+          Cada candidato necesita su <strong>CV (PDF o Word)</strong> y su <strong>certificado en imagen (JPG/PNG)</strong>.
+          Con "Cargar todos" podés elegir los 10 archivos juntos: se ordenan por el número al inicio del nombre (1_…, 2_…).
+          Cuando un expediente está completo, la IA de Visión compara el certificado con el CV.
+        </p>
+        <div id="listaExpedientes" class="lista-expedientes"></div>
+        <div class="acciones">
+          <span id="resumenExpedientes" class="meta"></span>
+          <button id="btnIrMesa" class="btn btn--primario" type="button">Ir a la Mesa 1 a 1 →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PASO 2 · MESA DE EVALUACIÓN 1 A 1 (Clase 10)                   -->
+    <!-- ============================================================= -->
+    <section id="vista2" class="vista" hidden>
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">⚙️ Cascada de los 4 filtros + Confirmación humana</h2>
+          <span class="contador-grande">Confirmados en lista: <strong id="contadorConfirmados">0 / 5</strong></span>
+        </div>
+        <p id="vacanteMesa" class="meta"></p>
+        <div id="tabsCandidatos" class="tabs-candidatos"></div>
+
+        <div class="mesa">
+          <div class="mesa__principal">
+            <div class="evaluando">
+              <div>Evaluando actualmente a: <strong id="nombreEvaluando">—</strong></div>
+              <div class="chips-filtros">
+                <span class="chip-filtro" data-f="1">Filtro 1</span>
+                <span class="chip-filtro" data-f="2">Filtro 2</span>
+                <span class="chip-filtro" data-f="3">Filtro 3</span>
+                <span class="chip-filtro" data-f="4">Filtro 4</span>
+              </div>
+            </div>
+            <div id="avisoMesa" class="aviso" hidden></div>
+            <button id="btnEvaluar" class="btn btn--primario btn--ancho" type="button">▶ Ejecutar los 4 filtros</button>
+            <div id="cascada"></div>
+            <div id="confirmacion" class="confirmacion" hidden>
+              <input type="text" id="notaManual" placeholder="Nota manual del analista (ej: Verificar título original)">
+              <button id="btnConfirmar" class="btn btn--exito" type="button">＋ Confirmar y Agregar a la Lista</button>
+            </div>
+          </div>
+
+          <aside class="mesa__lateral">
+            <h3 class="lateral__titulo">Lista de evaluados confirmados</h3>
+            <div id="listaConfirmados" class="lista-confirmados">
+              <p class="vacio">Aún no confirmaste ningún candidato.</p>
+            </div>
+            <div class="formula">
+              <strong>Fórmula transparente</strong>
+              <code>0.40 × Semántico + 0.35 × Reglas + 0.25 × Integridad</code>
+              <small>Reglas (código puro): 50 pts si cumple los años mínimos + 50 pts si el salario no supera el tope.</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PASO 3 · RESULTADOS (Clase 11)                                 -->
+    <!-- ============================================================= -->
+    <section id="vista3" class="vista" hidden>
+      <div id="avisoResultados" class="aviso" hidden></div>
+
+      <div class="resultados">
+        <section class="tarjeta">
+          <h2 class="tarjeta__titulo">🏆 1. Podio final desglosado en 3 dimensiones</h2>
+          <div id="podio"></div>
+        </section>
+
+        <section class="tarjeta">
+          <div class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">🗺️ 2. Mapa de segmentación 2D</h2>
+            <label class="umbral">Umbral de afinidad: <strong id="valorUmbral">60%</strong>
+              <input type="range" id="umbralX" min="30" max="90" value="60">
+            </label>
+          </div>
+          <div class="mapa-envoltorio">
+            <div class="eje-y">Integridad documental (0% → 100%)</div>
+            <div id="mapa" class="mapa">
+              <span class="cuadrante q-tl">POTENCIAL / FORMAR</span>
+              <span class="cuadrante q-tr">ENTREVISTAR YA</span>
+              <span class="cuadrante q-bl">DESCARTADO</span>
+              <span class="cuadrante q-br">REVISAR ALERTA VISUAL</span>
+              <div id="lineaX" class="linea-x"></div>
+              <div class="linea-y"></div>
+            </div>
+            <div class="eje-x">Afinidad semántica (0% → 100%)</div>
+          </div>
+        </section>
+      </div>
+
+      <section class="tarjeta">
+        <h2 class="tarjeta__titulo">🔍 3. Panel forense</h2>
+        <p class="tarjeta__desc">Resumen de las trampas detectadas por la IA de Visión en los certificados y por las reglas duras.</p>
+        <div id="forense"></div>
+      </section>
+
+      <section class="tarjeta">
+        <h2 class="tarjeta__titulo">⚖️ 4. Auditoría ética (prueba de clonación demográfica)</h2>
+        <p class="tarjeta__desc">
+          Se clona al candidato cambiando su nombre, edad y género, y se vuelve a ejecutar el motor.
+          Para aprobar, la variación del puntaje debe ser como máximo de 2%.
+        </p>
+        <div class="fila-etica">
+          <select id="selectEtica"></select>
+          <button id="btnEtica" class="btn btn--primario" type="button">🧬 Ejecutar prueba de clonación</button>
+        </div>
+        <div id="resultadoEtica"></div>
+      </section>
+
+      <div class="acciones">
+        <button id="btnDescargar" class="btn btn--secundario" type="button">⬇ Descargar resultados (JSON para la bitácora)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie contenedor">
+    La API key de Gemini vive solo en el servidor (.env). Los datos cargados se guardan en este navegador.
+  </footer>
+
+  <script src="abp.js"></script>
+</body>
+</html>

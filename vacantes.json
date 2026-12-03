@@ -1,0 +1,72 @@
+[
+  {
+    "id": "V01",
+    "titulo": "Desarrollador Python Junior - Automatización",
+    "empresa": "Fintech Asunción",
+    "descripcion": "Buscamos estudiante para desarrollo de automatizaciones en Python, ingesta de planillas Excel y consultas SQL.",
+    "requisitos": ["Python", "Pandas", "Excel", "SQL", "Git"]
+  },
+  {
+    "id": "V02",
+    "titulo": "Ingeniero Cloud / DevOps",
+    "empresa": "TechCloud LATAM",
+    "descripcion": "Orquestar microservicios con alta disponibilidad, pipelines CI/CD y monitoreo de infraestructura.",
+    "requisitos": ["Docker", "Kubernetes", "AWS", "Linux", "CI/CD"]
+  },
+  {
+    "id": "V03",
+    "titulo": "Desarrollador Backend",
+    "empresa": "Software Factory PY",
+    "descripcion": "Construcción de APIs RESTful y servicios para aplicaciones web y móviles.",
+    "requisitos": ["FastAPI o Django", "PostgreSQL", "APIs REST", "Docker", "Git"]
+  },
+  {
+    "id": "V04",
+    "titulo": "Desarrollador Frontend",
+    "empresa": "Agencia Digital Norte",
+    "descripcion": "Desarrollo de interfaces web modernas, responsivas y accesibles a partir de diseños en Figma.",
+    "requisitos": ["React", "TypeScript", "Tailwind CSS", "Figma", "HTML/CSS"]
+  },
+  {
+    "id": "V05",
+    "titulo": "Analista de Datos / BI",
+    "empresa": "Retail Group Paraguay",
+    "descripcion": "Construcción de tableros de indicadores, limpieza de datos y reportes para la gerencia.",
+    "requisitos": ["SQL", "Power BI", "Excel avanzado", "Python", "Estadística"]
+  },
+  {
+    "id": "V06",
+    "titulo": "Analista de Ciberseguridad Junior",
+    "empresa": "Banco Regional",
+    "descripcion": "Monitoreo de eventos de seguridad, gestión de vulnerabilidades y apoyo en pruebas de penetración.",
+    "requisitos": ["Redes", "Firewall", "Linux", "Pentesting", "Criptografía"]
+  },
+  {
+    "id": "V07",
+    "titulo": "Ingeniero de Machine Learning Junior",
+    "empresa": "AI Labs",
+    "descripcion": "Entrenamiento y despliegue de modelos de aprendizaje automático y soluciones con LLMs y RAG.",
+    "requisitos": ["Python", "scikit-learn", "LLMs", "Embeddings", "APIs"]
+  },
+  {
+    "id": "V08",
+    "titulo": "Desarrollador Móvil Android",
+    "empresa": "AppStudio",
+    "descripcion": "Desarrollo de aplicaciones nativas Android con buenas prácticas de arquitectura.",
+    "requisitos": ["Kotlin", "Android Studio", "Jetpack Compose", "APIs REST", "Git"]
+  },
+  {
+    "id": "V09",
+    "titulo": "Soporte Técnico y Hardware",
+    "empresa": "Servicios Informáticos SRL",
+    "descripcion": "Mantenimiento preventivo de computadoras, instalación de sistemas operativos y cableado estructurado.",
+    "requisitos": ["Windows", "Hardware", "Redes LAN", "Atención al usuario"]
+  },
+  {
+    "id": "V10",
+    "titulo": "Analista Funcional / QA",
+    "empresa": "Consultora ERP",
+    "descripcion": "Relevamiento de requerimientos, documentación de casos de uso y pruebas de software contable y ERP.",
+    "requisitos": ["Análisis de sistemas", "UML", "Testing", "SQL", "Documentación"]
+  }
+]
